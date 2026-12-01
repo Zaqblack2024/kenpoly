@@ -1,0 +1,6 @@
+# Local Netlify folder
+.netlify
+
+dist
+.tanstack
+node_modules
