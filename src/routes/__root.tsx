@@ -18,7 +18,7 @@ export const Route = createRootRoute({
       { name: 'geo.region', content: 'KE-110' },
       { name: 'geo.placename', content: 'Nairobi, Kenya' },
       { name: 'theme-color', content: '#0727a4' },
-      { name: 'google-site-verification', content: 'pKybWZ23vQ_UY9H_BnQ4qhxNnRKtuTZGx0IEYfrs9iw' },
+      { name: 'google-site-verification', content: 'M6y1EtRKn0EQN9pe03E2AhzkCHrhfBHUBkFh1jfIMMc' },
       { property: 'og:site_name', content: SITE_NAME },
       { property: 'og:type', content: 'website' },
       { property: 'og:locale', content: 'en_KE' },
