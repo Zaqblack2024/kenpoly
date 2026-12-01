@@ -3,8 +3,12 @@ import { ArrowDown, ArrowRight, BadgeCheck, RotateCcw, Search, ShieldCheck, Spar
 import { useMemo, useState } from 'react'
 import { ProductCard } from '@/components/ProductCard'
 import products, { type ProductCategory } from '@/data/products'
+import { SITE_URL } from '@/lib/seo'
 
-export const Route = createFileRoute('/')({ component: Storefront })
+export const Route = createFileRoute('/')({
+  component: Storefront,
+  head: () => ({ links: [{ rel: 'canonical', href: `${SITE_URL}/` }] }),
+})
 
 const categories: Array<'All' | ProductCategory> = ['All', 'Chairs', 'Household', 'Poultry', 'Bottles & Lunch Boxes', 'Industrial']
 
@@ -78,6 +82,18 @@ function Storefront() {
         ) : (
           <div className="no-results"><Search /><h3>No products matched that search.</h3><p>Try another phrase or reset the category to see the full collection.</p><button className="button button-dark" onClick={() => { setQuery(''); setCategory('All') }}>Show all products</button></div>
         )}
+      </section>
+
+      <section className="seo-section" id="about-kenpoly" aria-labelledby="about-kenpoly-title">
+        <div className="seo-copy">
+          <span className="eyebrow">Kenpoly Plastics Kenya</span>
+          <h2 id="about-kenpoly-title">Quality plastic products, made for Kenya.</h2>
+          <p>Kenpoly is a trusted Kenyan plastic products brand from Industrial Area, Nairobi. Shop original Kenpoly plastic chairs, buckets, basins, laundry baskets, dustbins, dish racks, storage boxes, water bottles, lunch boxes and poultry equipment such as chick drinkers, chick feeders and egg trays — at honest Kenyan prices in KSh.</p>
+          <p>Whether you searched for Kenpoly, Kenpolly plastics or simply the best plastic products in Kenya, you can order directly from a Kenpoly agent by WhatsApp or call 0108197844. We arrange delivery to Nairobi, Mombasa, Kisumu, Nakuru, Eldoret and across Kenya, for homes, schools, hotels, events, farms and businesses.</p>
+        </div>
+        <ul className="seo-tags" aria-label="Popular Kenpoly product searches">
+          {['Plastic chairs Kenya', 'Household plastics', 'Plastic buckets & basins', 'Laundry baskets', 'Dustbins & trash bins', 'Storage boxes', 'Water bottles & lunch boxes', 'Poultry drinkers & feeders', 'Egg trays', 'Industrial buckets', 'Wholesale plastic products'].map((tag) => <li key={tag}>{tag}</li>)}
+        </ul>
       </section>
 
       <section className="story-section" id="story">

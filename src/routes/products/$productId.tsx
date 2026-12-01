@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { ProductCard } from '@/components/ProductCard'
 import products from '@/data/products'
 import { useCart } from '@/store/CartContext'
+import { absoluteUrl, productJsonLd, productKeywords, productPath } from '@/lib/seo'
 
 export const Route = createFileRoute('/products/$productId')({
   component: ProductDetail,
@@ -11,6 +12,28 @@ export const Route = createFileRoute('/products/$productId')({
     const product = products.find((item) => item.id === Number(params.productId))
     if (!product) throw new Error('Product not found')
     return product
+  },
+  head: ({ loaderData: product }) => {
+    if (!product) return {}
+    const title = `${product.name} – Kenpoly Plastics Kenya | KSh ${product.price.toLocaleString('en-KE')}`
+    const description = `Buy the Kenpoly ${product.name} in Kenya for KSh ${product.price.toLocaleString('en-KE')}. ${product.shortDescription} Order by WhatsApp on 0108197844 with delivery across Kenya.`
+    const url = absoluteUrl(productPath(product))
+    return {
+      meta: [
+        { title },
+        { name: 'description', content: description },
+        { name: 'keywords', content: productKeywords(product) },
+        { property: 'og:type', content: 'product' },
+        { property: 'og:title', content: title },
+        { property: 'og:description', content: description },
+        { property: 'og:url', content: url },
+        { property: 'og:image', content: absoluteUrl(product.image) },
+        { property: 'product:price:amount', content: String(product.price) },
+        { property: 'product:price:currency', content: 'KES' },
+      ],
+      links: [{ rel: 'canonical', href: url }],
+      scripts: [{ type: 'application/ld+json', children: JSON.stringify(productJsonLd(product)) }],
+    }
   },
 })
 
